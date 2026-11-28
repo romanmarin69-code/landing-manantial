@@ -1,5 +1,5 @@
 /* anti-clickjacking: this page must never run inside someone else's frame */
-if(window.top!==window.self){ try{ window.top.location=window.location.href; }catch(e){ document.documentElement.style.display='none'; } }
+if(window.top!==window.self){ document.documentElement.style.display='none'; try{ window.top.location=window.location.href; }catch(e){} throw new Error('Manantial: embebido en otro sitio'); }
 (function(){
   var yr=document.getElementById('yr'); if(yr) yr.textContent=new Date().getFullYear();
   /* ---------- WhatsApp links ---------- */
