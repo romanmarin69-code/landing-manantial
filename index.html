@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Caveat:wght@600&display=swap">
 <link rel="preload" as="image" href="img/logo/personaje.webp">
 <style>
 /* Layout: dark "worktable" hero with paper cut-outs → crema paper section. Mobile-first (opened from Instagram). */
@@ -163,13 +163,30 @@ footer a{color:var(--crema)}
 .marquee .row{display:inline-flex;gap:28px;will-change:transform;font-family:var(--f-d);font-weight:700;font-size:clamp(30px,8vw,72px);letter-spacing:-.01em}
 .marquee .row span:nth-child(even){color:var(--naranja)}
 .marquee .row i{font-style:normal;color:var(--lima)}
-.wall{position:relative;display:grid;grid-template-columns:repeat(var(--cc,2),1fr);gap:14px;padding:clamp(48px,9vw,110px) var(--gut) clamp(90px,14vw,160px);max-width:1400px;margin:0 auto;perspective:1200px}
-.col{display:grid;gap:14px;align-content:start;will-change:transform}
-.ph{position:relative;display:block;padding:6px 6px 22px;background:#fffaf2;border-radius:4px;box-shadow:0 2px 3px rgba(0,0,0,.3),0 22px 40px -18px rgba(0,0,0,.8);transform:rotate(var(--r,0deg));cursor:zoom-in;border:0;width:100%;text-align:left;transform-origin:50% 0}
-.ph img{width:100%;height:auto;display:block;border-radius:2px;background:#2a211b}
-.ph .tp{position:absolute;top:-10px;left:50%;width:46%;height:22px;transform:translateX(-50%) rotate(var(--tr,-3deg));background:url(img/papel/washi.webp) center/150px;opacity:.9;clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,3% 96%,0 50%)}
-.ph:focus-visible{outline:3px solid var(--lima);outline-offset:4px}
-@media (hover:hover){.ph{transition:box-shadow .3s var(--ease)}.ph:hover{box-shadow:0 2px 3px rgba(0,0,0,.3),0 34px 60px -18px rgba(0,0,0,.9)}}
+.line-scroll{position:relative;height:400svh}
+.line-stage{position:sticky;top:0;height:100svh;overflow:hidden;
+  background:radial-gradient(ellipse 80% 70% at 50% 45%,#3a2418 0%,#1d1410 55%,#100b08 100%)}
+.line-stage::before{content:"";position:absolute;inset:0;background:url(img/papel/kraft.webp) center/600px;opacity:.07;pointer-events:none}
+.track{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.pol{position:absolute;box-sizing:border-box;padding:calc(var(--w)*.06) calc(var(--w)*.06) calc(var(--w)*.24);border:0;border-radius:2px;cursor:zoom-in;
+  background:linear-gradient(170deg,#ffffff 0%,#f7f5f0 60%,#efece5 100%);
+  box-shadow:0 1px 1px rgba(0,0,0,.25),0 6px 10px -2px rgba(0,0,0,.35),0 30px 50px -20px rgba(0,0,0,.8);will-change:transform}
+.pol .ph-img{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#2a211b;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.pol img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.04)}
+.pol .ph-img::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%);pointer-events:none}
+.pol .cap{position:absolute;left:0;right:0;bottom:calc(var(--w)*.06);text-align:center;font-family:"Caveat","Fredoka",cursive;font-size:calc(var(--w)*.075);color:#3a2e28;opacity:.85}
+.pol:focus-visible{outline:3px solid var(--lima);outline-offset:4px}
+.line-head{position:absolute;left:var(--gut);top:max(6svh,40px);z-index:5;display:grid;gap:6px}
+.line-head b{font-family:var(--f-d);font-weight:700;font-size:clamp(26px,6.4vw,48px);line-height:1;color:var(--crema)}
+.line-head span{font-family:var(--f-m);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--lima)}
+.line-hint{position:absolute;left:var(--gut);bottom:max(4svh,26px);z-index:5;font-family:var(--f-m);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,246,230,.75);display:flex;gap:12px;align-items:center}
+.line-hint i{display:block;width:44px;height:2px;background:currentColor;position:relative}
+.line-hint i::after{content:"";position:absolute;left:-2px;top:-4px;border:5px solid transparent;border-right-color:currentColor;transform:translateX(-50%)}
+.line-count{position:absolute;right:var(--gut);bottom:max(4svh,26px);z-index:5;font-family:var(--f-m);font-size:12px;letter-spacing:.2em;color:rgba(255,246,230,.75);font-variant-numeric:tabular-nums}
+.line-bar{position:absolute;left:var(--gut);right:var(--gut);bottom:max(2svh,14px);height:2px;background:rgba(253,242,230,.12);z-index:5}
+.line-bar i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--naranja);transform-origin:0 50%;transform:scaleX(0)}
+.no-anim .line-scroll{height:auto}.no-anim .line-stage{position:relative;overflow-x:auto;overflow-y:hidden}
+.no-anim .line-count,.no-anim .line-bar{display:none}
 .no-anim .cli-intro{height:auto}.no-anim .cli-stage{position:relative;height:100svh}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:120;background:rgba(10,7,5,.94);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;touch-action:pan-y}
@@ -291,7 +308,14 @@ footer a{color:var(--crema)}
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div class="row" id="mq"></div></div>
-  <div class="wall" id="wall"></div>
+  <div class="line-scroll" id="lineScroll">
+    <div class="line-stage" id="lineStage">
+      <div class="line-head"><b>Trabajos que ya enamoraron</b><span>Deslizá y mirá</span></div>
+      <span class="line-hint"><i></i> Vienen de la derecha</span>
+      <span class="line-count" id="lineCount">01 / 23</span>
+      <div class="line-bar"><i id="lineBar"></i></div>
+    </div>
+  </div>
 </section>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <img id="lbImg" alt="">
@@ -344,26 +368,34 @@ footer a{color:var(--crema)}
   buildTable();
 
   var PH=[[1,576,720],[2,540,720],[3,540,720],[4,720,540],[5,540,720],[6,647,720],[7,540,720],[8,540,720],[9,540,720],[10,576,720],[11,610,720],[12,540,720],[13,540,720],[14,540,720],[15,544,720],[16,540,720],[17,540,720],[18,540,720],[19,540,720],[20,540,720],[21,540,720],[22,540,720],[23,540,720]];
-  var wall=document.getElementById('wall'), lbList=[];
-  function buildWall(){
-    var cc=innerWidth<760?2:(innerWidth<1200?3:4); wall.style.setProperty('--cc',cc); wall.innerHTML='';
-    var cols=[],hs=[]; for(var c=0;c<cc;c++){ var d=document.createElement('div'); d.className='col'; wall.appendChild(d); cols.push(d); hs.push(c===1?.35:(c===3?.2:0)); }
+  var stageL=document.getElementById('lineStage'), polEls=[], track=null, trackW=0;
+  var CAPS=["Feliz día, mamá", "Cumple con Bieber", "Cherry stickers", "Zola cumple 2", "Topper 30", "Tarjetas de fidelidad", "Nuestra historia", "Vasos Zola", "Iara · tatuajes", "Feliz cumple", "Kit de stickers", "Luma Nails", "Feliz cumple", "Lara Tatua", "Julián, 1 año", "Feliz día", "29 años", "Para papá", "Fotos impresas", "Vasos en blanco y negro", "Feliz cumple", "Fotos recortadas", "Carteles de salón"];
+  function buildLine(){
+    var vw=innerWidth, vh=innerHeight, mob=vw<760;
+    if(track) track.remove();
+    track=document.createElement('div'); track.className='track';
+    var sizes=[1,.72,.56], base=Math.min(mob?vw*.66:vw*.3, vh*(mob?.44:.5));
+    var x=vw*.08, html='', pat=[0,2,1,2,0,1,2,1,0,2,1,0,2,1,2,0,1,2,0,1,2,1,0], yPat=[.5,.18,.62,.24,.46,.66,.2,.58,.34,.14,.6,.42,.22,.64,.3,.5,.16,.56,.4,.24,.62,.36,.48];
     PH.forEach(function(p,i){
-      var k=hs.indexOf(Math.min.apply(null,hs)), n=('0'+p[0]).slice(-2);
-      var b=document.createElement('button'); b.type='button'; b.className='ph'; b.dataset.i=i;
-      b.style.setProperty('--r',(((i*53)%9)-4)*.6+'deg'); b.style.setProperty('--tr',(((i*31)%7)-3)+'deg');
-      b.innerHTML=(i%4===1?'<span class="tp"></span>':'')+'<img src="img/clientes/sm/c'+n+'.webp" width="'+p[1]+'" height="'+p[2]+'" alt="Trabajo de Manantial para un cliente, foto '+(i+1)+'" loading="lazy" decoding="async">';
-      cols[k].appendChild(b); hs[k]+=p[2]/p[1];
+      var sz=pat[i%pat.length], w=base*sizes[sz], h=w*1.18;
+      var top=Math.max(vh*.16, Math.min(vh-h-vh*.1, vh*yPat[i]-h*.35));
+      var n=('0'+p[0]).slice(-2), depth=[1.18,1,.84][sz];
+      html+='<button type="button" class="pol" data-i="'+i+'" data-d="'+depth+'" style="left:'+x+'px;top:'+top+'px;width:'+w+'px;--w:'+w+'px;z-index:'+(3-sz)+'"><span class="ph-img"><img src="img/clientes/sm/c'+n+'.webp" alt="Trabajo de Manantial para un cliente, foto '+(i+1)+'" decoding="async"></span><span class="cap">'+CAPS[i]+'</span></button>';
+      x+=w*(sz===0?1.02:.94)+vw*(mob?.04:.02);
     });
-    return cols;
+    trackW=x+vw*.04; track.style.width=trackW+'px'; track.innerHTML=html;
+    stageL.appendChild(track);
+    polEls=[].slice.call(track.querySelectorAll('.pol'));
+    polEls.forEach(function(el,i){ el.dataset.r=(((i*47)%11)-5)*.9; el.style.transform='rotate('+el.dataset.r+'deg)'; });
   }
-  var cols=buildWall();
+  buildLine();
+  stageL.addEventListener('click',function(e){ var b=e.target.closest('.pol'); if(b) open(+b.dataset.i); });
+
   /* lightbox */
   var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbC=document.getElementById('lbC'), cur=0, lastFocus=null;
   function show(i){ cur=(i+PH.length)%PH.length; var n=('0'+PH[cur][0]).slice(-2); lbImg.src='img/clientes/lg/c'+n+'.webp'; lbImg.alt='Trabajo de Manantial, foto '+(cur+1); lbC.textContent=('0'+(cur+1)).slice(-2)+' / '+PH.length; }
   function open(i){ lastFocus=document.activeElement; show(i); lb.classList.add('on'); if(window.__lenis) __lenis.stop(); document.getElementById('lbX').focus(); }
   function close(){ lb.classList.remove('on'); if(window.__lenis) __lenis.start(); if(lastFocus) lastFocus.focus(); }
-  wall.addEventListener('click',function(e){ var b=e.target.closest('.ph'); if(b) open(+b.dataset.i); });
   document.getElementById('lbX').addEventListener('click',close);
   document.getElementById('lbP').addEventListener('click',function(){show(cur-1);});
   document.getElementById('lbN').addEventListener('click',function(){show(cur+1);});
@@ -560,9 +592,18 @@ footer a{color:var(--crema)}
   row.innerHTML=one+one+one;
   gsap.fromTo(row,{xPercent:0},{xPercent:-40,ease:'none',scrollTrigger:{trigger:'.marquee',start:'top bottom',end:'bottom top',scrub:.4}});
 
-  cols.forEach(function(c,i){ var sp=[-60,90,-30,120][i]||0; gsap.fromTo(c,{y:sp*.5},{y:-sp,ease:'none',scrollTrigger:{trigger:wall,start:'top bottom',end:'bottom top',scrub:.6}}); });
-  gsap.set('.ph',{opacity:0});
-  ScrollTrigger.batch('.ph',{start:'top 92%',once:true,onEnter:function(els){ gsap.fromTo(els,{opacity:0,rotationX:-55,y:80,scale:.9},{opacity:1,rotationX:0,y:0,scale:1,duration:1,ease:'power3.out',stagger:.08,clearProps:'transform,opacity'}); }});
+  /* horizontal polaroid gallery: enters from the right, depth parallax, wind tilt */
+  var travel=trackW+innerWidth*.05;
+  document.getElementById('lineScroll').style.height=(travel*1.1+innerHeight)+'px';
+  var lc=document.getElementById('lineCount');
+  var gtl=gsap.timeline({scrollTrigger:{trigger:'#lineScroll',start:'top top',end:'bottom bottom',scrub:.8,
+      onUpdate:function(st){ lc.textContent=('0'+Math.min(23,1+Math.floor(st.progress*23))).slice(-2)+' / 23';
+        var v=gsap.utils.clamp(-10,10,st.getVelocity()/-220);
+        gsap.to(polEls,{rotation:function(i,el){ return +el.dataset.r+v*(+el.dataset.d); },duration:.7,ease:'power2.out',overwrite:'auto'}); }}});
+  gtl.fromTo(track,{x:innerWidth*.92},{x:innerWidth*.96-trackW,ease:'none',duration:1},0)
+     .fromTo('#lineBar',{scaleX:0},{scaleX:1,ease:'none',duration:1},0)
+     .fromTo('.line-head',{opacity:1},{opacity:0,duration:.08},.06);
+  polEls.forEach(function(el){ var d=+el.dataset.d; gtl.fromTo(el,{x:(d-1)*innerWidth*.25,y:0},{x:-(d-1)*innerWidth*.25,y:(1-d)*60,ease:'none',duration:1},0); });
 
   var rT; addEventListener('resize',function(){ clearTimeout(rT); rT=setTimeout(function(){ ScrollTrigger.refresh(); },250); });
 })();
